@@ -1,0 +1,6 @@
+email,timestamp_iso,ref,ip
+scientist@mit.edu,2026-07-10T19:10:21Z,,127.0.0.1
+scientist@stanford.edu,2026-07-10T19:59:14Z,http://localhost:8080/,127.0.0.1
+scientist@caltech.edu,2026-07-10T20:20:36Z,http://localhost:8080/,127.0.0.1
+dr@berkeley.edu,2026-07-10T20:22:02Z,http://localhost:8080/,127.0.0.1
+mashaelalzaid@gmail.com,2026-07-11T13:59:35Z,http://0.0.0.0:8080/,127.0.0.1

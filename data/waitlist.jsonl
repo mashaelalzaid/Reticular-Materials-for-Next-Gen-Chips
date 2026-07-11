@@ -1,0 +1,5 @@
+{"email": "scientist@mit.edu", "timestamp_iso": "2026-07-10T19:10:21Z", "ref": "", "ip": "127.0.0.1"}
+{"email": "scientist@stanford.edu", "timestamp_iso": "2026-07-10T19:59:14Z", "ref": "http://localhost:8080/", "ip": "127.0.0.1"}
+{"email": "scientist@caltech.edu", "timestamp_iso": "2026-07-10T20:20:36Z", "ref": "http://localhost:8080/", "ip": "127.0.0.1"}
+{"email": "dr@berkeley.edu", "timestamp_iso": "2026-07-10T20:22:02Z", "ref": "http://localhost:8080/", "ip": "127.0.0.1"}
+{"email": "mashaelalzaid@gmail.com", "timestamp_iso": "2026-07-11T13:59:35Z", "ref": "http://0.0.0.0:8080/", "ip": "127.0.0.1"}

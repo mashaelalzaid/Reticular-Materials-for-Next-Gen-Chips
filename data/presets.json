@@ -1,0 +1,325 @@
+{
+  "count": 16,
+  "results": [
+    {
+      "formula": "HfO2",
+      "n_sites": 12,
+      "family": "oxide",
+      "prior": "likely insulating/semiconducting",
+      "has_oxygen": true,
+      "gap_pred_eV": 4.237,
+      "gap_error_bar_eV": 0.33,
+      "gap_status": "ok",
+      "electronic_class": "wide-gap insulator (dielectric candidate)",
+      "chip_layer": "gate dielectric (insulator)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-352",
+      "gap_dft_mp_eV": 4.0161999999999995,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "SiO2",
+      "n_sites": 9,
+      "family": "covalent/molecular (nonmetal-only)",
+      "prior": "uncertain",
+      "has_oxygen": true,
+      "gap_pred_eV": 5.574,
+      "gap_error_bar_eV": 0.88,
+      "gap_status": "ok",
+      "electronic_class": "wide-gap insulator (dielectric candidate)",
+      "chip_layer": "gate dielectric (insulator)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-7000",
+      "gap_dft_mp_eV": 5.678,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "Al2O3",
+      "n_sites": 10,
+      "family": "oxide",
+      "prior": "likely insulating/semiconducting",
+      "has_oxygen": true,
+      "gap_pred_eV": 5.788,
+      "gap_error_bar_eV": 0.33,
+      "gap_status": "ok",
+      "electronic_class": "wide-gap insulator (dielectric candidate)",
+      "chip_layer": "gate dielectric (insulator)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-1143",
+      "gap_dft_mp_eV": 5.8743,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "Si",
+      "n_sites": 2,
+      "family": "covalent/molecular (nonmetal-only)",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.488,
+      "gap_error_bar_eV": 0.88,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-149",
+      "gap_dft_mp_eV": 0.6102999999999996,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "GaN",
+      "n_sites": 4,
+      "family": "nitride",
+      "prior": "likely insulating/semiconducting",
+      "has_oxygen": false,
+      "gap_pred_eV": 1.505,
+      "gap_error_bar_eV": 0.25,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-804",
+      "gap_dft_mp_eV": 1.7375999999999996,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "GaAs",
+      "n_sites": 2,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.219,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-2534",
+      "gap_dft_mp_eV": 0.1839000000000004,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "Ge",
+      "n_sites": 2,
+      "family": "covalent/molecular (nonmetal-only)",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.88,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-32",
+      "gap_dft_mp_eV": 0.0,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "MoS2",
+      "n_sites": 3,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.812,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-1434",
+      "gap_dft_mp_eV": 1.3839000000000006,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "Cu",
+      "n_sites": 1,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.01,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-30",
+      "gap_dft_mp_eV": 0.0,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "Ru",
+      "n_sites": 2,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.006,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-33",
+      "gap_dft_mp_eV": 0.0,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "W",
+      "n_sites": 1,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.009,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-91",
+      "gap_dft_mp_eV": 0.0,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "TiN",
+      "n_sites": 2,
+      "family": "nitride",
+      "prior": "likely insulating/semiconducting",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.006,
+      "gap_error_bar_eV": 0.25,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-492",
+      "gap_dft_mp_eV": 0.0,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "SiC",
+      "n_sites": 38,
+      "family": "covalent/molecular (nonmetal-only)",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 1.732,
+      "gap_error_bar_eV": 0.88,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-1204356",
+      "gap_dft_mp_eV": 2.2255000000000003,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "ZrO2",
+      "n_sites": 12,
+      "family": "oxide",
+      "prior": "likely insulating/semiconducting",
+      "has_oxygen": true,
+      "gap_pred_eV": 3.851,
+      "gap_error_bar_eV": 0.33,
+      "gap_status": "ok",
+      "electronic_class": "wide-gap insulator (dielectric candidate)",
+      "chip_layer": "gate dielectric (insulator)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-2858",
+      "gap_dft_mp_eV": 3.5322,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "BN",
+      "n_sites": 4,
+      "family": "covalent/molecular (nonmetal-only)",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 4.386,
+      "gap_error_bar_eV": 0.88,
+      "gap_status": "ok",
+      "electronic_class": "wide-gap insulator (dielectric candidate)",
+      "chip_layer": "gate dielectric (insulator)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-604884",
+      "gap_dft_mp_eV": 4.422000000000001,
+      "e_hull_mp": 0.0
+    },
+    {
+      "formula": "InP",
+      "n_sites": 2,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.522,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mp",
+      "mp_id": "mp-20351",
+      "gap_dft_mp_eV": 0.46640000000000015,
+      "e_hull_mp": 0.0
+    }
+  ]
+}

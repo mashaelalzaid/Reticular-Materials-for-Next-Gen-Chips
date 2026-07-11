@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaterialsBee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* galaxy dark + potential colors */
+  --space1:#05030f;--space2:#0d0824;--space3:#150b33;
+  --diel:#ffb01f;    /* dielectric = amber/gold */
+  --chan:#31e0a0;    /* channel = green */
+  --cond:#5aa9ff;    /* interconnect = blue */
+  --ink:#f3eeff;--muted:#9b93c0;--line:rgba(160,140,220,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--space1);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+canvas#bg{position:fixed;inset:0;z-index:0}
+body.beecursor,body.beecursor *{cursor:none !important}
+#beecursor{position:fixed;z-index:9999;font-size:26px;pointer-events:none;margin-left:14px;margin-top:12px;filter:drop-shadow(0 0 8px rgba(255,200,80,.7))}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(1000px 800px at 50% 40%,#1a0f3d,#05030f 75%);text-align:center;padding:24px;transition:opacity 1s,transform 1.1s cubic-bezier(.7,0,.3,1)}
+#gate.gone{opacity:0;transform:scale(1.14);pointer-events:none}
+.gatebee{font-size:84px;filter:drop-shadow(0 0 30px rgba(255,190,60,.6));animation:cfloat 4.5s ease-in-out infinite}
+@keyframes cfloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+#gate h1{font-size:clamp(34px,6vw,56px);letter-spacing:-1.5px;margin-top:4px}
+#gate h1 .g{background:linear-gradient(120deg,var(--diel),var(--chan),var(--cond));-webkit-background-clip:text;background-clip:text;color:transparent}
+#gate p{color:var(--muted);max-width:42ch;margin:14px auto 24px;font-size:16px}
+.gform{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:470px}
+.gform input{flex:1;min-width:220px;padding:14px 22px;border-radius:40px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;outline:none;transition:.25s;backdrop-filter:blur(6px)}
+.gform input:focus{border-color:var(--diel);box-shadow:0 0 0 5px rgba(255,176,31,.14)}
+.gform input.err{border-color:#ff6b6b;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.gbtn{padding:14px 28px;border-radius:40px;border:none;cursor:pointer;font-weight:700;font-size:16px;background:linear-gradient(120deg,var(--diel),#ffd257);color:#241500;transition:.25s;box-shadow:0 10px 30px rgba(255,176,31,.4)}
+.gbtn:hover{transform:translateY(-3px) scale(1.04)}
+.skip{margin-top:16px;background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.skip:hover{color:var(--diel)}
+.gmsg{margin-top:10px;font-size:13px;min-height:18px;color:#ff8080}
+.gsmall{margin-top:6px;color:var(--muted);font-size:12px;opacity:.75}
+
+/* reveal */
+#reveal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:radial-gradient(800px 600px at 50% 50%,#1a0f3d,#05030f);opacity:0;pointer-events:none;transition:opacity .8s}
+#reveal.show{opacity:1}
+.mbee{font-size:100px;animation:beeIn 1.4s cubic-bezier(.2,1.3,.4,1) both;filter:drop-shadow(0 0 30px rgba(255,190,60,.6))}
+@keyframes beeIn{0%{opacity:0;transform:scale(.2) rotate(-40deg) translateY(80px)}60%{opacity:1;transform:scale(1.2) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.beestage{text-align:center}.beestage h2{margin-top:12px;font-size:28px;opacity:0;animation:fadeUp .8s .6s both}.beestage p{color:var(--muted);opacity:0;animation:fadeUp .8s .9s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+
+/* app */
+#app{position:fixed;inset:0;z-index:2;opacity:0;transition:opacity 1s}
+#app.on{opacity:1}
+.brand{position:absolute;top:20px;left:26px;z-index:6;font-family:'Space Grotesk';font-weight:700;font-size:20px;display:inline-flex;gap:8px;align-items:center}
+.brand .bee{animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,190,60,.6))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+.brand b{color:var(--diel)}
+/* color key dots (tiny, not a text legend) */
+.key{position:absolute;top:24px;right:26px;z-index:6;display:flex;gap:14px;font-size:11px;color:var(--muted)}
+.key span{display:flex;align-items:center;gap:5px}
+.key i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.kd{background:var(--diel);box-shadow:0 0 8px var(--diel)}.kc{background:var(--chan);box-shadow:0 0 8px var(--chan)}.ki{background:var(--cond);box-shadow:0 0 8px var(--cond)}
+
+/* floating bubbles */
+.galaxy{position:absolute;inset:0;overflow:hidden}
+.bub{position:absolute;border-radius:50%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  color:#fff;will-change:transform;transition:box-shadow .3s;animation:bornBub .7s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes bornBub{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.bub:hover{z-index:8}
+.bub .bf{font-family:'Space Grotesk';font-weight:700;line-height:1.05;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.bub .bf sub{font-size:.7em}
+.bub .bg{font-family:'Space Grotesk';font-weight:600;opacity:.95;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.bub .newdot{position:absolute;top:8%;right:8%;background:#fff;color:#111;font-size:8px;font-weight:800;padding:1px 6px;border-radius:10px;letter-spacing:.4px}
+/* generate button (bee) */
+.genbtn{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:7;padding:14px 26px;border-radius:40px;border:none;cursor:pointer;
+  font-family:'Space Grotesk';font-weight:700;font-size:16px;color:#241500;background:linear-gradient(120deg,var(--diel),#ffd257);box-shadow:0 10px 30px rgba(255,176,31,.45);transition:.25s;display:flex;align-items:center;gap:8px}
+.genbtn:hover{transform:translateX(-50%) translateY(-3px) scale(1.04)}
+.agentbar{position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:6;max-width:78vw;text-align:center;
+  font-size:13px;color:#e8e2ff;background:rgba(12,8,30,.82);border:1px solid var(--line);border-radius:30px;padding:9px 20px;backdrop-filter:blur(10px);opacity:0;transition:opacity .8s;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.agentbar.on{opacity:1}.agentbar b{color:var(--diel)}.agentbar .bee{margin-right:5px}
+/* mode switch */
+.modesw{position:absolute;top:52px;right:26px;z-index:7;display:flex;background:rgba(12,8,30,.7);border:1px solid var(--line);border-radius:30px;padding:3px;backdrop-filter:blur(8px)}
+.modesw .ms{border:none;background:none;color:var(--muted);font-size:11px;font-weight:600;padding:6px 12px;border-radius:24px;cursor:pointer;transition:.2s;font-family:'Inter'}
+.modesw .ms.on{background:linear-gradient(120deg,var(--diel),#ffd257);color:#241500}
+/* live agent trace panel */
+.livewrap{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:110px 24px 90px}
+.livewrap.on{display:flex}
+.livecard{background:linear-gradient(160deg,rgba(22,13,51,.92),rgba(10,6,32,.92));border:1px solid var(--line);border-radius:22px;max-width:720px;width:100%;padding:26px 30px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:100%;overflow-y:auto}
+.livecard h2{font-size:20px;display:flex;align-items:center;gap:8px}
+.livehint{font-size:12px;color:var(--muted);margin:6px 0 16px;background:rgba(255,176,31,.08);border:1px solid rgba(255,176,31,.25);border-radius:10px;padding:9px 12px}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px);animation:stepIn .5s forwards}
+@keyframes stepIn{to{opacity:1;transform:none}}
+.step .rd{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:11px}
+.step .tx{font-size:13px}.step .ac{font-weight:700;text-transform:uppercase;letter-spacing:.6px;font-size:9px;color:var(--diel);margin-bottom:2px}
+.step.generate .ac{color:var(--cond)}.step.evaluate .ac{color:var(--chan)}.step.decide .ac{color:var(--diel)}.step.stop .ac,.step.summary .ac{color:#ff9de0}
+.leadchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.leadchip{background:rgba(49,224,160,.14);color:var(--chan);border:1px solid rgba(49,224,160,.3);border-radius:16px;padding:5px 12px;font-size:12px;font-family:'Space Grotesk';font-weight:600}
+.runbtn{margin-top:16px;padding:10px 20px;border-radius:30px;border:none;cursor:pointer;font-weight:700;background:linear-gradient(120deg,var(--diel),#ffd257);color:#241500;font-size:13px}
+
+/* generate popup: 3 choices */
+.pop{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(5,3,15,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.35s}
+.pop.open{opacity:1;pointer-events:auto}
+.popcard{background:linear-gradient(160deg,#160d33,#0a0620);border:1px solid var(--line);border-radius:26px;padding:34px;max-width:640px;width:92%;text-align:center;transform:scale(.9);transition:.35s}
+.pop.open .popcard{transform:scale(1)}
+.popcard h2{font-size:26px;letter-spacing:-.5px}.popcard p{color:var(--muted);margin:8px 0 22px;font-size:14px}
+.choices{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.choice{flex:1;min-width:160px;border-radius:20px;padding:22px 16px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.25s}
+.choice:hover{transform:translateY(-5px)}
+.choice.diel:hover{border-color:var(--diel);box-shadow:0 12px 34px rgba(255,176,31,.3)}
+.choice.chan:hover{border-color:var(--chan);box-shadow:0 12px 34px rgba(49,224,160,.3)}
+.choice.cond:hover{border-color:var(--cond);box-shadow:0 12px 34px rgba(90,169,255,.3)}
+.choice .dot{width:38px;height:38px;border-radius:50%;margin:0 auto 12px}
+.choice.diel .dot{background:var(--diel);box-shadow:0 0 20px var(--diel)}
+.choice.chan .dot{background:var(--chan);box-shadow:0 0 20px var(--chan)}
+.choice.cond .dot{background:var(--cond);box-shadow:0 0 20px var(--cond)}
+.choice h3{font-size:17px}.choice small{color:var(--muted);font-size:12px;display:block;margin-top:4px}
+.popx{position:absolute;top:20px;right:24px;font-size:24px;background:none;border:none;color:var(--muted);cursor:pointer}
+
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(5,3,15,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.4s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;width:min(430px,93vw);height:100%;z-index:60;background:linear-gradient(180deg,#130b30,#08051c);border-left:1px solid var(--line);box-shadow:-20px 0 55px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .5s cubic-bezier(.4,0,.2,1);padding:60px 30px 30px;overflow-y:auto}
+.drawer.open{transform:none}
+.drawer .x{position:absolute;top:18px;right:22px;font-size:22px;background:none;border:none;color:var(--muted);cursor:pointer}
+.verdict{display:inline-block;padding:5px 12px;border-radius:20px;font-weight:700;font-size:12px;margin-bottom:12px}
+.v-strong{background:rgba(49,224,160,.16);color:var(--chan)}.v-known{background:rgba(255,176,31,.16);color:var(--diel)}.v-off{background:rgba(155,147,192,.15);color:var(--muted)}
+.dorb{width:70px;height:70px;border-radius:50%;margin-bottom:14px}
+.drawer h3{font-size:26px;letter-spacing:-1px}.drawer h3 sub{font-size:14px}
+.dlay{font-weight:600;margin:4px 0 14px}
+.fitbar{height:9px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 4px}
+.fitbar i{display:block;height:100%;border-radius:6px}
+.drow{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.drow .k{color:var(--muted)}.drow .v{font-family:'Space Grotesk';font-weight:600;text-align:right}
+.next{margin-top:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13px}
+.next .nt{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.note{margin-top:12px;font-size:11px;color:var(--muted);line-height:1.6}
+.cd{color:var(--diel)}.cc{color:var(--chan)}.ci{color:var(--cond)}
+.confetti{position:fixed;width:9px;height:9px;border-radius:50%;z-index:200;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="beecursor">🐝</div>
+
+<div id="gate">
+  <div class="gatebee">🐝</div>
+  <h1>Meet <span class="g">MaterialsBee</span></h1>
+  <p>A galaxy of candidate crystals for tomorrow's chips. Each glowing bubble is a material — its colour is what it could power.</p>
+  <form class="gform" onsubmit="return unlock(event)">
+    <input type="email" id="gemail" placeholder="you@lab.edu (optional)" autocomplete="email">
+    <button class="gbtn" type="submit">Enter the galaxy ✦</button>
+  </form>
+  <div class="gmsg" id="gmsg"></div>
+  <button class="skip" onclick="skipGate()">Skip and just explore →</button>
+  <div class="gsmall">Add your email only if you'd like updates &amp; early access.</div>
+</div>
+
+<div id="reveal"><div class="beestage"><div class="mbee">🐝</div><h2>MaterialsBee</h2><p>Lighting up the galaxy…</p></div></div>
+
+<div id="app">
+  <div class="brand"><span class="bee">🐝</span> Materials<b>Bee</b></div>
+  <div class="key">
+    <span><i class="kd"></i>dielectric</span><span><i class="kc"></i>channel</span><span><i class="ki"></i>interconnect</span>
+  </div>
+  <div class="modesw" id="modesw">
+    <button class="ms on" id="ms-static" onclick="setMode('static')">📁 Pre-computed results</button>
+    <button class="ms" id="ms-live" onclick="setMode('live')">⚡ Live agent</button>
+  </div>
+  <div class="agentbar" id="agentbar"></div>
+  <div class="galaxy" id="galaxy"></div>
+  <div class="livewrap" id="livewrap">
+    <div class="livecard">
+      <h2><span>⚡</span> Live agent — autonomous discovery loop</h2>
+      <div class="livehint" id="livehint">👁️ <b>Demo note:</b> this replays a real recorded run from the pod. In the deployed tool the agent runs <b>live</b> — generating, screening, deciding and re-tuning in real time. The galaxy view (other tab) shows pre-computed results only.</div>
+      <div id="steps"></div>
+      <div class="leadchips" id="leadchips"></div>
+      <button class="runbtn" onclick="playLive()">▶ Replay the agent's decisions</button>
+    </div>
+  </div>
+  <button class="genbtn" id="genbtn" onclick="openGen()">🐝 Generate crystals</button>
+</div>
+
+<!-- generate popup -->
+<div class="pop" id="pop">
+  <div class="popcard">
+    <button class="popx" onclick="closeGen()">✕</button>
+    <h2>What should the hive grow?</h2>
+    <p>Pick the chip layer you're inventing for — MaterialsBee floats in fresh candidates.</p>
+    <div class="choices">
+      <div class="choice diel" onclick="generate('gate dielectric (insulator)')"><div class="dot"></div><h3>Gate dielectric</h3><small>wide-gap insulator · the top next-gen bet</small></div>
+      <div class="choice chan" onclick="generate('channel (semiconductor)')"><div class="dot"></div><h3>Channel</h3><small>semiconductor · the switch</small></div>
+      <div class="choice cond" onclick="generate('interconnect (conductor)')"><div class="dot"></div><h3>Interconnect</h3><small>metal · the wiring</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer"><button class="x" onclick="closeDrawer()">✕</button><div id="drawerbody"></div></div>
+
+<script>
+/* galaxy starfield bg */
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d');let W,H,stars=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=[];const n=Math.min(220,Math.floor(W*H/7000));
+  for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,z:Math.random(),tw:Math.random()*6.28});}
+size();addEventListener('resize',size);
+function sky(t){ctx.clearRect(0,0,W,H);
+  // nebula glow
+  const g=ctx.createRadialGradient(W*.7,H*.2,0,W*.7,H*.2,W*.6);g.addColorStop(0,'rgba(90,50,160,.16)');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const g2=ctx.createRadialGradient(W*.2,H*.9,0,W*.2,H*.9,W*.5);g2.addColorStop(0,'rgba(40,90,180,.13)');g2.addColorStop(1,'transparent');ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+  for(const s of stars){const a=.4+.6*Math.abs(Math.sin(t/900+s.tw));ctx.globalAlpha=a*(.4+s.z*.6);ctx.fillStyle=s.z>.8?'#ffe9b0':'#dfe6ff';
+    ctx.beginPath();ctx.arc(s.x,s.y,s.z*1.6+.3,0,7);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(sky);}
+sky(0);
+/* bee cursor */
+const bcur=document.getElementById('beecursor');document.body.classList.add('beecursor');let tx=innerWidth/2,ty=innerHeight/2,cx=tx,cy=ty;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;});
+(function follow(){cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;bcur.style.left=cx+'px';bcur.style.top=cy+'px';bcur.style.transform=`scaleX(${tx<cx-.5?-1:1})`;requestAnimationFrame(follow);})();
+
+/* flow */
+async function unlock(e){e.preventDefault();const inp=document.getElementById('gemail'),msg=document.getElementById('gmsg'),v=inp.value.trim();
+  if(v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){inp.classList.add('err');msg.textContent='That email looks off — or just skip.';setTimeout(()=>inp.classList.remove('err'),500);return false;}
+  if(v){try{await fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,ref:location.href,optin:true})});}catch(_){}}
+  enterApp();return false;}
+function skipGate(){enterApp();}
+function enterApp(){document.getElementById('gate').classList.add('gone');const rv=document.getElementById('reveal');rv.classList.add('show');
+  setTimeout(()=>{rv.classList.remove('show');document.getElementById('app').classList.add('on');startApp();},2200);}
+
+let DATA={},AGENT=null,started=false,BUBS=[];
+const CLR={diel:'#ffb01f',chan:'#31e0a0',cond:'#5aa9ff'};
+function lc(l){return l.includes('dielectric')?'diel':l.includes('channel')?'chan':'cond';}
+function fmt(f){return f.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');}
+async function startApp(){if(started)return;started=true;
+  try{const r=await fetch('/api/candidates');const j=await r.json();DATA=j.grouped||{};AGENT=j.agent||null;LIVE=j.live_demo||null;}catch(_){}
+  showAgent(AGENT&&AGENT.target);
+  // initial galaxy = a mix of all layers (a few of each), colored by potential
+  const mix=[];['gate dielectric (insulator)','channel (semiconductor)','interconnect (conductor)'].forEach(l=>{
+    (DATA[l]||[]).slice(0,3).forEach(x=>mix.push(x));});
+  spawn(mix,true);}
+
+/* spawn floating bubbles with drift physics */
+function spawn(list,reset){const gx=document.getElementById('galaxy');if(reset){BUBS.forEach(b=>cancelAnimationFrame(b.raf));gx.innerHTML='';BUBS=[];}
+  const W=gx.clientWidth,H=gx.clientHeight;
+  list.forEach((x,i)=>{const c=lc(x.chip_layer),col=CLR[c];
+    const fit=x.target_fit.score||40;const R=48+fit/100*40; // size by fit
+    const sv=(x.stability||{}).status==='ok'?x.stability.verdict:null;
+    const unstable=sv==='unstable';const lead=x.verdict==='strong_lead'||x.verdict==='promising_lead';
+    const el=document.createElement('div');el.className='bub';
+    el.style.width=el.style.height=(R*2)+'px';
+    el.style.background=`radial-gradient(circle at 35% 30%, ${col}${unstable?'99':'ee'}, ${col}${unstable?'55':'88'} 55%, ${col}22 100%)`;
+    const glow=lead?42:(x.novel?30:16);el.style.boxShadow=`0 0 ${glow}px ${col}${lead?'ee':x.novel?'aa':'55'}, inset 0 0 20px rgba(255,255,255,${unstable?'.12':'.25'})`;
+    if(unstable)el.style.opacity='.62';
+    const badge=lead?'<div class="newdot" style="background:'+col+';color:#111">LEAD</div>':(x.novel?'<div class="newdot">NEW</div>':'');
+    const flag=unstable?`<div class="bg" style="font-size:${R*.2}px;opacity:.85;color:#ffbdbd">unstable</div>`:'';
+    el.innerHTML=`<div class="bf" style="font-size:${R*.34}px">${fmt(x.formula)}</div><div class="bg" style="font-size:${R*.26}px">${x.gap_pred_eV.toFixed(2)} eV</div>${flag}${badge}`;
+    const x0=40+Math.random()*(W-2*R-80),y0=70+Math.random()*(H-2*R-180);
+    const b={el,x:x0,y:y0,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,R,data:x};
+    el.style.left='0';el.style.top='0';el.style.animationDelay=(i*70)+'ms';
+    el.onclick=()=>openDrawer(x);gx.appendChild(el);BUBS.push(b);});
+  // drift loop with bubble-bubble collision repulsion (no overlap)
+  if(!spawn.loop){spawn.loop=true;(function move(){const W=gx.clientWidth,H=gx.clientHeight;
+    // pairwise separation so text never stacks
+    for(let i=0;i<BUBS.length;i++)for(let j=i+1;j<BUBS.length;j++){
+      const a=BUBS[i],c=BUBS[j];const acx=a.x+a.R,acy=a.y+a.R,ccx=c.x+c.R,ccy=c.y+c.R;
+      let dx=ccx-acx,dy=ccy-acy,d=Math.hypot(dx,dy)||.01,min=a.R+c.R+28;
+      if(d<min){const push=(min-d)*.6,ux=dx/d,uy=dy/d;
+        a.x-=ux*push;a.y-=uy*push;c.x+=ux*push;c.y+=uy*push;
+        a.vx-=ux*.05;a.vy-=uy*.05;c.vx+=ux*.05;c.vy+=uy*.05;}}
+    for(const b of BUBS){b.x+=b.vx;b.y+=b.vy;
+      // damp so they don't accelerate forever
+      b.vx*=.994;b.vy*=.994;
+      if(Math.abs(b.vx)<.05)b.vx+=(Math.random()-.5)*.06;if(Math.abs(b.vy)<.05)b.vy+=(Math.random()-.5)*.06;
+      if(b.x<10){b.x=10;b.vx=Math.abs(b.vx);}if(b.x>W-2*b.R-10){b.x=W-2*b.R-10;b.vx=-Math.abs(b.vx);}
+      if(b.y<60){b.y=60;b.vy=Math.abs(b.vy);}if(b.y>H-2*b.R-90){b.y=H-2*b.R-90;b.vy=-Math.abs(b.vy);}
+      const bcx=b.x+b.R,bcy=b.y+b.R,dm=Math.hypot(bcx-tx,bcy-ty);if(dm<b.R+70){const f=(b.R+70-dm)/dm*.6;b.x+=(bcx-tx)/dm*f;b.y+=(bcy-ty)/dm*f;}
+      b.el.style.transform=`translate(${b.x}px,${b.y}px)`;}
+    requestAnimationFrame(move);})();}
+}
+
+/* ===== mode toggle: pre-computed (static galaxy) vs live agent ===== */
+let MODE='static';
+function setMode(m){MODE=m;
+  document.getElementById('ms-static').classList.toggle('on',m==='static');
+  document.getElementById('ms-live').classList.toggle('on',m==='live');
+  const live=m==='live';
+  document.getElementById('livewrap').classList.toggle('on',live);
+  document.getElementById('galaxy').style.display=live?'none':'';
+  document.getElementById('genbtn').style.display=live?'none':'';
+  document.getElementById('agentbar').classList.toggle('on',!live && !!(AGENT&&AGENT.target));
+  if(live) playLive();}
+function playLive(){const wrap=document.getElementById('steps');wrap.innerHTML='';document.getElementById('leadchips').innerHTML='';
+  const L=DATA.__live__||LIVE;if(!L||!L.trace){wrap.innerHTML='<div style="color:var(--muted);font-size:13px">No recorded run available.</div>';return;}
+  L.trace.forEach((t,i)=>{setTimeout(()=>{
+    const d=document.createElement('div');d.className='step '+t.action;
+    const ic={target:'🎯',generate:'⚙️',evaluate:'🔎',decide:'🧠',skip:'⏭',stop:'✅',summary:'📋'}[t.action]||'•';
+    d.innerHTML=`<div class="rd">${ic}</div><div class="tx"><div class="ac">${t.action} · round ${t.round}</div>${t.detail}</div>`;
+    wrap.appendChild(d);wrap.scrollTop=wrap.scrollHeight;
+    if(i===L.trace.length-1 && L.leads){const lc=document.getElementById('leadchips');
+      lc.innerHTML='<div style="width:100%;font-size:11px;color:var(--muted);margin-bottom:2px">Stable leads handed to DFT validation:</div>'+
+        L.leads.map(x=>`<span class="leadchip">${fmt(x.formula)}</span>`).join('');}
+  },i*650);});}
+let LIVE=null;
+
+/* generate popup */
+function openGen(){document.getElementById('pop').classList.add('open');}
+function closeGen(){document.getElementById('pop').classList.remove('open');}
+function generate(layer){closeGen();const list=(DATA[layer]||[]).slice(0,7);spawn(list,true);showAgent(layer);}
+function showAgent(layer){const bar=document.getElementById('agentbar');if(!AGENT){bar.classList.remove('on');return;}
+  let s=null;if(layer===AGENT.target)s=AGENT.summary;else if(AGENT.others&&AGENT.others[layer])s=AGENT.others[layer];
+  if(!s){bar.classList.remove('on');return;}
+  const name=layer.split(' (')[0];
+  bar.innerHTML=`<span class="bee">🐝</span>MaterialsBee screened <b>${s.n}</b> ${name} candidates — <b>${s.n_novel}</b> novel, <b>${s.n_stable}</b> predicted stable, <b>${s.n_leads}</b> genuine lead${s.n_leads===1?'':'s'}${s.top_leads&&s.top_leads.length?' · top: '+s.top_leads.slice(0,3).join(', '):''}`;
+  bar.classList.add('on');}
+
+/* drawer */
+function verdictMeta(v){return {
+  strong_lead:['v-strong','★ Strong lead — novel · on-target · stable'],
+  promising_lead:['v-strong','◆ Promising — novel & on-target, borderline stable'],
+  novel_unstable:['v-off','Novel & on-target, but predicted unstable'],
+  known_good:['v-known','Known good match'],
+  novel_offtarget:['v-off','Novel, but off-target'],
+  skip:['v-off','Low priority']}[v]||['v-off','Candidate'];}
+function stabRow(x){const s=x.stability;if(!s||s.status!=='ok')return '<div class="drow"><span class="k">Stability</span><span class="v" style="color:var(--muted)">not yet screened</span></div>';
+  const sv=s.verdict,eh=s.e_hull_eV_atom,conf=s.confidence;
+  const col=sv==='stable'?'var(--chan)':sv==='metastable'?'var(--diel)':'#ff8080';
+  const label=sv==='stable'?'likely stable':sv==='metastable'?'borderline (metastable)':'likely unstable';
+  // honest magnitude handling: big |E_hull| = ML over/under-binding, show approx
+  const approx=(eh!=null&&Math.abs(eh)>0.5);
+  const ehtxt=eh==null?'—':(approx?'≈ '+eh.toFixed(2)+' (approx)':eh.toFixed(3))+' eV/atom';
+  const cflag=conf==='low'?' <span style="color:#ff8080">· low-confidence chemistry</span>':conf==='medium'?' <span style="color:var(--muted)">· medium confidence</span>':'';
+  return `<div class="drow"><span class="k">Stability (E_hull)</span><span class="v" style="color:${col}">${label}</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:2px">E_hull ${ehtxt}${cflag}</div>`;}
+function openDrawer(x){const c=lc(x.chip_layer),col=CLR[c];const win=x.target_fit.window;
+  const [vcls,vtxt]=verdictMeta(x.verdict);
+  const ccls=c==='diel'?'cd':c==='chan'?'cc':'ci';
+  document.getElementById('drawerbody').innerHTML=`
+    <span class="verdict ${vcls}">${x.headline||vtxt}</span>
+    <div class="dorb" style="background:radial-gradient(circle at 35% 30%,${col},${col}66);box-shadow:0 0 24px ${col}aa"></div>
+    <h3>${fmt(x.formula)}</h3><div class="dlay ${ccls}">${x.chip_layer}</div>
+    <div class="drow"><span class="k">Novelty</span><span class="v ${x.novel?'cc':''}">${x.novel?'🆕 not in any database':'already catalogued'}</span></div>
+    <div class="drow"><span class="k">Predicted band gap</span><span class="v ${ccls}">${x.gap_pred_eV.toFixed(2)} ± ${x.gap_error_bar_eV} eV</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">Ideal window for this layer: ${win[0]}–${win[1]} eV</div>
+    <div class="fitbar"><i style="width:${x.target_fit.score||0}%;background:${col}"></i></div>
+    <div style="font-size:12px;color:var(--muted)">${x.target_fit.score||0}% fit — ${x.target_fit.why}</div>
+    ${stabRow(x)}
+    <div class="drow" style="margin-top:10px"><span class="k">Chemistry family</span><span class="v">${x.family}</span></div>
+    <div class="drow"><span class="k">Atoms in cell</span><span class="v">${x.n_sites}</span></div>
+    <div class="next"><div class="nt ${ccls}">What to do next</div>${(x.next_step||'').replace('≈None','pending')}</div>
+    <div class="note">How we know this — family from elements (exact); band gap from a benchmarked AI model (±${x.gap_error_bar_eV} eV); stability = ML formation energy vs the Materials Project DFT hull (benchmarked ~86% stable/unstable, ±0.22 eV/atom — a screen, not a proof); novelty from a live database check. A computational hypothesis, not a lab measurement.</div>`;
+  document.getElementById('drawer').classList.add('open');document.getElementById('scrim').classList.add('open');
+  if(x.verdict==='strong_lead'||x.verdict==='promising_lead')confetti();}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeGen();}});
+function confetti(){const c=['#ffb01f','#31e0a0','#5aa9ff','#ffd257'];for(let i=0;i<24;i++){const d=document.createElement('div');d.className='confetti';d.style.left=(innerWidth-200)+'px';d.style.top='25%';d.style.background=c[i%4];document.body.appendChild(d);
+  const a=Math.random()*6.28,v=5+Math.random()*7;let vx=Math.cos(a)*v,vy=Math.sin(a)*v-5,x=0,y=0,o=1;(function f(){x+=vx;y+=vy;vy+=.4;o-=.02;d.style.transform=`translate(${x}px,${y}px)`;d.style.opacity=o;if(o>0)requestAnimationFrame(f);else d.remove();})();}}
+</script>
+</body>
+</html>

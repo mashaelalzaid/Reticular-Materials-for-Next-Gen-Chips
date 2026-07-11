@@ -1,0 +1,1157 @@
+{
+  "count": 64,
+  "results": [
+    {
+      "formula": "YIn2SbO6",
+      "n_sites": 10,
+      "family": "oxide",
+      "prior": "likely insulating/semiconducting",
+      "has_oxygen": true,
+      "gap_pred_eV": 2.434,
+      "gap_error_bar_eV": 0.33,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_8"
+    },
+    {
+      "formula": "Ca2LaPr2",
+      "n_sites": 5,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_10"
+    },
+    {
+      "formula": "NaCa3Y3Te8",
+      "n_sites": 15,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 1.284,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_15"
+    },
+    {
+      "formula": "Dy5Ho2ScIn4",
+      "n_sites": 12,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_19"
+    },
+    {
+      "formula": "La5InCo4",
+      "n_sites": 10,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_26"
+    },
+    {
+      "formula": "CaNd2Al",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.004,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_31"
+    },
+    {
+      "formula": "La3Nd",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.0,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_46"
+    },
+    {
+      "formula": "AlZn2",
+      "n_sites": 3,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.006,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_37"
+    },
+    {
+      "formula": "Y(SnRh)2",
+      "n_sites": 10,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.004,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_49"
+    },
+    {
+      "formula": "YZnCo4",
+      "n_sites": 6,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.005,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_52"
+    },
+    {
+      "formula": "MgGa4Co5",
+      "n_sites": 10,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.006,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_5"
+    },
+    {
+      "formula": "Ce2Cu3Ge4",
+      "n_sites": 9,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.001,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_9"
+    },
+    {
+      "formula": "NaLi(NdSe2)2",
+      "n_sites": 8,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 1.457,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_11"
+    },
+    {
+      "formula": "TmCu3Pd2",
+      "n_sites": 6,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.002,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_14"
+    },
+    {
+      "formula": "Ce3GaGe",
+      "n_sites": 10,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.007,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_6"
+    },
+    {
+      "formula": "DyGeRh",
+      "n_sites": 9,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_0"
+    },
+    {
+      "formula": "Ce2Ge3Ir",
+      "n_sites": 12,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.005,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_29"
+    },
+    {
+      "formula": "Mg2ZnGaIr2",
+      "n_sites": 12,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.004,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_28"
+    },
+    {
+      "formula": "Tm2CuPt",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_22"
+    },
+    {
+      "formula": "ErZnNi",
+      "n_sites": 12,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.004,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_23"
+    },
+    {
+      "formula": "DyFeSi2",
+      "n_sites": 8,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.007,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_59"
+    },
+    {
+      "formula": "Tb2DyPt2",
+      "n_sites": 10,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_62"
+    },
+    {
+      "formula": "GaAu5",
+      "n_sites": 12,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.006,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_44"
+    },
+    {
+      "formula": "NdEr7Bi4",
+      "n_sites": 12,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.007,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_47"
+    },
+    {
+      "formula": "DyIn2Ag",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.005,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_34"
+    },
+    {
+      "formula": "HoTmZnIn",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.005,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_38"
+    },
+    {
+      "formula": "Er4(PRu)3",
+      "n_sites": 10,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.0,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_43"
+    },
+    {
+      "formula": "Sr2CaAg",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.007,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_42"
+    },
+    {
+      "formula": "Dy4ZnTe2Se",
+      "n_sites": 8,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.005,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_16"
+    },
+    {
+      "formula": "Zn2(Ag3Pd)3",
+      "n_sites": 14,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_1"
+    },
+    {
+      "formula": "NaSn2Bi",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.0,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_3"
+    },
+    {
+      "formula": "Ti12Co5Pd",
+      "n_sites": 18,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.0,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_4"
+    },
+    {
+      "formula": "Sr2P",
+      "n_sites": 12,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.654,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_57"
+    },
+    {
+      "formula": "SrCa3",
+      "n_sites": 8,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.0,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_53"
+    },
+    {
+      "formula": "ErMn11V",
+      "n_sites": 13,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.004,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_41"
+    },
+    {
+      "formula": "Sm9Co2Sn",
+      "n_sites": 12,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.005,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_45"
+    },
+    {
+      "formula": "Sm3TmH",
+      "n_sites": 5,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.0,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_51"
+    },
+    {
+      "formula": "BaLaBr3",
+      "n_sites": 10,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 2.068,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_60"
+    },
+    {
+      "formula": "KRbNaF3",
+      "n_sites": 12,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 5.452,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "wide-gap insulator (dielectric candidate)",
+      "chip_layer": "gate dielectric (insulator)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_63"
+    },
+    {
+      "formula": "K4V3CuS8",
+      "n_sites": 16,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 1.171,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_56"
+    },
+    {
+      "formula": "InI",
+      "n_sites": 8,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 1.404,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_7"
+    },
+    {
+      "formula": "K2Ge2Pd5",
+      "n_sites": 9,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.007,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_2"
+    },
+    {
+      "formula": "KLi2InAgBr6",
+      "n_sites": 11,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.942,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_30"
+    },
+    {
+      "formula": "Cs3Rb2CrH3F11",
+      "n_sites": 20,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 5.192,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "wide-gap insulator (dielectric candidate)",
+      "chip_layer": "gate dielectric (insulator)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_25"
+    },
+    {
+      "formula": "SmBr3",
+      "n_sites": 8,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 3.017,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "wide-gap insulator (dielectric candidate)",
+      "chip_layer": "gate dielectric (insulator)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_36"
+    },
+    {
+      "formula": "Rb2Er3AgS6",
+      "n_sites": 12,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.795,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_32"
+    },
+    {
+      "formula": "Tm2Cl7",
+      "n_sites": 18,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 1.484,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_40"
+    },
+    {
+      "formula": "RbPdF6",
+      "n_sites": 8,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 2.196,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_18"
+    },
+    {
+      "formula": "SrAu2S5",
+      "n_sites": 8,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.727,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_33"
+    },
+    {
+      "formula": "La9Tl5",
+      "n_sites": 14,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_27"
+    },
+    {
+      "formula": "Sc6Bi4SbPb",
+      "n_sites": 12,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.005,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_24"
+    },
+    {
+      "formula": "SrZnCd2O4",
+      "n_sites": 8,
+      "family": "oxide",
+      "prior": "likely insulating/semiconducting",
+      "has_oxygen": true,
+      "gap_pred_eV": 0.31,
+      "gap_error_bar_eV": 0.33,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_61"
+    },
+    {
+      "formula": "Li2CaHg",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.006,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_13"
+    },
+    {
+      "formula": "CdGeAu5",
+      "n_sites": 7,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.005,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_20"
+    },
+    {
+      "formula": "Cs2Cd",
+      "n_sites": 3,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.008,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_17"
+    },
+    {
+      "formula": "Sm6Zn2Hg",
+      "n_sites": 18,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.002,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_12"
+    },
+    {
+      "formula": "KNaPb3",
+      "n_sites": 10,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_48"
+    },
+    {
+      "formula": "Ce8Tl3Au",
+      "n_sites": 12,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.003,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_39"
+    },
+    {
+      "formula": "Ba3(AgHg2)2",
+      "n_sites": 9,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.004,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_35"
+    },
+    {
+      "formula": "Lu2CoHg",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.005,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_50"
+    },
+    {
+      "formula": "CdPtAu2",
+      "n_sites": 4,
+      "family": "intermetallic/alloy",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.004,
+      "gap_error_bar_eV": 0.19,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_58"
+    },
+    {
+      "formula": "NdSbAs",
+      "n_sites": 6,
+      "family": "metal-metalloid (likely conductive/semimetal)",
+      "prior": "likely metallic",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.004,
+      "gap_error_bar_eV": 0.03,
+      "gap_status": "ok",
+      "electronic_class": "metal (interconnect candidate)",
+      "chip_layer": "interconnect (conductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_54"
+    },
+    {
+      "formula": "K5Rb3Tl4F8",
+      "n_sites": 20,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 2.179,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_21"
+    },
+    {
+      "formula": "Cs2TlPt2Se7",
+      "n_sites": 12,
+      "family": "mixed-anion compound",
+      "prior": "uncertain",
+      "has_oxygen": false,
+      "gap_pred_eV": 0.603,
+      "gap_error_bar_eV": 0.37,
+      "gap_status": "ok",
+      "electronic_class": "semiconductor (channel candidate)",
+      "chip_layer": "channel (semiconductor)",
+      "provenance": {
+        "family": "deterministic",
+        "gap": "ml_gap_pbe"
+      },
+      "source": "mattergen",
+      "candidate_id": "iter12_mattergen_55"
+    }
+  ]
+}

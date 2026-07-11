@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaterialBee — Crystalline AI for Next-Gen Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* crystal palette */
+  --obsidian:#0a0713; --deep:#120a26; --amethyst:#a06bff; --amethyst2:#c9a0ff;
+  --aqua:#4fe6d6; --rose:#ff8fce; --citrine:#ffd257; --ink:#f3eeff; --muted:#a99fc4;
+  --line:rgba(200,160,255,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 800px at 70% -10%,#1e0f3a,transparent),
+      radial-gradient(900px 700px at 10% 30%,#0f1a3a,transparent),var(--obsidian);
+      color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+/* bee cursor */
+body.beecursor,body.beecursor *{cursor:none !important}
+#beecursor{position:fixed;z-index:9999;font-size:26px;pointer-events:none;
+  margin-left:14px;margin-top:12px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));will-change:left,top}
+h1,h2,h3,.mono{font-family:'Space Grotesk',sans-serif}
+canvas#bg{position:fixed;inset:0;z-index:0;opacity:.7}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ===== ACT 1: EMAIL GATE ===== */
+#gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(900px 700px at 50% 30%,#241046,#0a0713 70%);text-align:center;padding:24px;
+  transition:opacity 1s, transform 1.1s cubic-bezier(.7,0,.3,1)}
+#gate.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+.crystal{width:150px;height:170px;margin-bottom:34px;position:relative;animation:cfloat 5s ease-in-out infinite}
+@keyframes cfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+.crystal svg{filter:drop-shadow(0 0 30px rgba(160,107,255,.6))}
+.gate-eyebrow{color:var(--aqua);letter-spacing:4px;font-size:12px;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+#gate h1{font-size:clamp(34px,6vw,60px);letter-spacing:-1.5px;line-height:1.05;max-width:16ch}
+#gate h1 .g{background:linear-gradient(120deg,var(--amethyst),var(--aqua),var(--rose),var(--citrine));
+  background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:300% center}}
+#gate p{color:var(--muted);max-width:46ch;margin:20px auto 34px;font-size:17px}
+.gform{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:520px;margin:0 auto}
+.gform input{flex:1;min-width:250px;padding:17px 24px;border-radius:40px;border:1px solid var(--line);
+  background:rgba(160,107,255,.07);color:var(--ink);font-size:16px;outline:none;transition:.25s;backdrop-filter:blur(6px)}
+.gform input:focus{border-color:var(--amethyst);box-shadow:0 0 0 5px rgba(160,107,255,.18)}
+.gform input.err{border-color:var(--rose);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.gbtn{padding:17px 32px;border-radius:40px;border:none;cursor:pointer;font-weight:700;font-size:16px;
+  background:linear-gradient(120deg,var(--amethyst),var(--rose));color:#160a2e;transition:.25s;
+  box-shadow:0 8px 34px rgba(160,107,255,.5)}
+.gbtn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 50px rgba(255,143,206,.6)}
+.gmsg{margin-top:18px;font-size:14px;min-height:20px;color:var(--rose)}
+.gsmall{margin-top:26px;color:var(--muted);font-size:12px;opacity:.7}
+
+/* ===== ACT 2: BEE REVEAL ===== */
+#reveal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(700px 500px at 50% 50%,#2a1250,#0a0713);opacity:0;pointer-events:none;transition:opacity .8s}
+#reveal.show{opacity:1}
+.beestage{text-align:center}
+.mbee{font-size:120px;display:inline-block;filter:drop-shadow(0 0 40px var(--citrine));
+  animation:beeIn 1.4s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes beeIn{0%{opacity:0;transform:scale(.2) rotate(-40deg) translateY(80px)}
+  60%{opacity:1;transform:scale(1.2) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.beestage h2{margin-top:20px;font-size:34px;letter-spacing:-1px;opacity:0;animation:fadeUp .8s .6s both}
+.beestage p{color:var(--muted);opacity:0;animation:fadeUp .8s .9s both;margin-top:8px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+.hexspin{position:absolute;inset:0;pointer-events:none}
+.hex{position:absolute;width:26px;height:30px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.5;animation:hexfly 2s ease-out both}
+@keyframes hexfly{0%{opacity:0;transform:translate(0,0) scale(0) rotate(0)}
+  50%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(220deg)}}
+
+/* ===== MAIN APP (hidden until unlocked) ===== */
+#app{opacity:0;transition:opacity 1s}
+#app.on{opacity:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 30px;backdrop-filter:blur(14px);background:rgba(10,7,19,.6);border-bottom:1px solid var(--line)}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:20px;display:flex;gap:8px;align-items:center;letter-spacing:-.5px}
+.logo .bee{filter:drop-shadow(0 0 10px var(--citrine));animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+.logo b{background:linear-gradient(120deg,var(--amethyst),var(--aqua));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+header{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
+.badge{align-self:flex-start;padding:6px 15px;border:1px solid var(--line);border-radius:30px;font-size:12px;
+  color:var(--aqua);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;background:rgba(79,230,214,.06)}
+h1.hero{font-size:clamp(40px,7vw,84px);font-weight:700;line-height:1.02;letter-spacing:-2px;max-width:15ch}
+h1.hero .grad{background:linear-gradient(120deg,var(--amethyst),var(--aqua) 45%,var(--rose) 75%,var(--citrine));
+  background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.sub{font-size:clamp(16px,2vw,21px);color:var(--muted);max-width:60ch;margin:24px 0 36px}
+.floaties{display:flex;gap:14px;margin-top:52px;flex-wrap:wrap}
+.chip{background:rgba(160,107,255,.06);border:1px solid var(--line);border-radius:18px;padding:16px 22px;
+  backdrop-filter:blur(8px);animation:floaty 6s ease-in-out infinite;transition:.3s}
+.chip:hover{border-color:var(--amethyst);transform:translateY(-6px) scale(1.03);box-shadow:0 12px 44px rgba(160,107,255,.28)}
+.chip:nth-child(2){animation-delay:1s}.chip:nth-child(3){animation-delay:2s}.chip:nth-child(4){animation-delay:1.5s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.chip .n{font-family:'Space Grotesk';font-size:30px;font-weight:700;background:linear-gradient(120deg,var(--citrine),var(--rose));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.chip .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+section{padding:100px 0;position:relative;scroll-margin-top:80px}
+.eyebrow{color:var(--aqua);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:600;margin-bottom:14px}
+h2.sec{font-size:clamp(28px,4vw,46px);letter-spacing:-1px;max-width:20ch;margin-bottom:16px}
+.secsub{color:var(--muted);max-width:62ch;font-size:17px;margin-bottom:46px}
+
+/* ===== HONEYCOMB MATERIALS GRID (Beecomb style) ===== */
+#combsection{padding-top:110px}
+.combhead{text-align:center;margin-bottom:10px}
+.demobar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:34px}
+.fbtn{background:rgba(160,107,255,.06);border:1px solid var(--line);color:var(--ink);padding:9px 18px;border-radius:26px;
+  cursor:pointer;font-size:14px;font-weight:600;transition:.22s}
+.fbtn:hover{border-color:var(--amethyst);transform:translateY(-2px)}
+.fbtn.active{background:linear-gradient(120deg,var(--amethyst),var(--rose));color:#160a2e;border-color:transparent;box-shadow:0 4px 22px rgba(160,107,255,.4)}
+.demohint{color:var(--muted);font-size:13px;margin-left:auto}
+/* honeycomb layout: pointy-top hexes, true tessellation.
+   Hex: width W=132, height H=W*1.1547=152. Row vertical step = H*0.75 = 114.
+   Even rows shift right by W/2. We use a fixed-width centered container + absolute cells set in JS. */
+.comb{position:relative;margin:20px auto 0;min-height:200px}
+.hexcell{position:absolute;width:132px;height:152px;cursor:pointer;animation:hexpop .5s backwards}
+@keyframes hexpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.hexcell .inner{position:absolute;inset:2px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;
+  transition:.28s;border:2px solid transparent}
+.hexcell .inner.diel{background:linear-gradient(160deg,rgba(255,210,87,.22),rgba(255,210,87,.06))}
+.hexcell .inner.chan{background:linear-gradient(160deg,rgba(79,230,214,.22),rgba(79,230,214,.05))}
+.hexcell .inner.cond{background:linear-gradient(160deg,rgba(160,107,255,.22),rgba(160,107,255,.05))}
+.hexcell:hover{z-index:5}
+.hexcell:hover .inner{transform:scale(1.1);filter:brightness(1.3)}
+.hexcell.sel .inner{border-color:#fff}
+.hexcell .hf{font-family:'Space Grotesk';font-weight:700;font-size:15px;letter-spacing:-.3px;line-height:1.1}
+.hexcell .hf sub{font-size:10px}
+.hexcell .hg{font-family:'Space Grotesk';font-size:19px;font-weight:700;margin-top:3px}
+.hexcell .hg.diel{color:var(--citrine)}.hexcell .hg.chan{color:var(--aqua)}.hexcell .hg.cond{color:var(--amethyst2)}
+.hexcell .hl{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:2px}
+
+/* drawer scrim */
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(6,4,14,.55);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:.4s}
+.scrim.open{opacity:1;pointer-events:auto}
+/* detail drawer */
+.drawer{position:fixed;top:0;right:0;width:min(420px,92vw);height:100%;z-index:60;
+  background:linear-gradient(180deg,#1a0f34,#0a0713);border-left:1px solid var(--line);
+  box-shadow:-20px 0 60px rgba(0,0,0,.6);transform:translateX(105%);transition:transform .5s cubic-bezier(.4,0,.2,1);
+  padding:80px 32px 32px;overflow-y:auto}
+.drawer.open{transform:none}
+.drawer .x{position:absolute;top:24px;right:24px;font-size:24px;background:none;border:none;color:var(--muted);cursor:pointer}
+.drawer .dhex{width:90px;height:104px;margin-bottom:18px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  display:flex;align-items:center;justify-content:center;font-size:34px}
+.drawer h3{font-size:30px;letter-spacing:-1px}
+.drawer h3 sub{font-size:16px}
+.drawer .dlay{font-weight:600;margin:6px 0 20px}
+.drawer .drow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.drawer .drow .k{color:var(--muted)}.drawer .drow .v{font-family:'Space Grotesk';font-weight:600}
+.drawer .note{margin-top:20px;font-size:12px;color:var(--muted);line-height:1.6;background:rgba(160,107,255,.06);
+  border:1px solid var(--line);border-radius:12px;padding:14px}
+.drawer .prov{font-family:monospace;font-size:11px;color:var(--aqua)}
+.diel{color:var(--citrine)}.chan{color:var(--aqua)}.cond{color:var(--amethyst2)}
+.btn{padding:15px 28px;border-radius:32px;font-weight:700;font-size:16px;cursor:pointer;border:none;transition:.25s;color:#160a2e}
+.btn.primary{background:linear-gradient(120deg,var(--amethyst),var(--rose));box-shadow:0 6px 30px rgba(160,107,255,.4)}
+.btn.primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 44px rgba(255,143,206,.6)}
+#fxout{margin-top:20px}
+.honesty{background:linear-gradient(120deg,rgba(160,107,255,.08),rgba(79,230,214,.05));border:1px solid var(--line);
+  border-radius:26px;padding:44px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.honesty .big{font-size:60px}
+.prov-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.prov-row span{font-family:monospace;font-size:12px;padding:6px 12px;border-radius:8px;background:rgba(160,107,255,.08);border:1px solid var(--line)}
+footer{padding:50px 0 70px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
+.reveal-el{opacity:0;transform:translateY(40px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.reveal-el.in{opacity:1;transform:none}
+.confetti{position:fixed;width:11px;height:12px;z-index:200;pointer-events:none;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<!-- ============ ACT 1: EMAIL GATE ============ -->
+<div id="gate">
+  <div class="crystal">
+    <svg width="150" height="170" viewBox="0 0 150 170">
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c9a0ff"/><stop offset=".5" stop-color="#4fe6d6"/><stop offset="1" stop-color="#ff8fce"/>
+        </linearGradient>
+        <linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd257"/><stop offset="1" stop-color="#a06bff"/>
+        </linearGradient>
+      </defs>
+      <polygon points="75,4 120,42 100,150 50,150 30,42" fill="url(#cg)" opacity=".9"/>
+      <polygon points="75,4 120,42 75,60" fill="url(#cg2)" opacity=".85"/>
+      <polygon points="75,4 30,42 75,60" fill="#fff" opacity=".25"/>
+      <polygon points="30,42 75,60 50,150" fill="#8a5cff" opacity=".55"/>
+      <polygon points="120,42 75,60 100,150" fill="#5fe0d6" opacity=".5"/>
+      <polygon points="75,60 50,150 100,150" fill="#ff8fce" opacity=".4"/>
+    </svg>
+  </div>
+  <div class="gate-eyebrow">◆ Crystalline AI · Materials Discovery</div>
+  <h1>Unlock <span class="g">MaterialBee</span></h1>
+  <p>An AI that grows the crystals inside tomorrow's chips — and lets you test them live. Enter your email to step inside.</p>
+  <form class="gform" onsubmit="return unlock(event)">
+    <input type="email" id="gemail" placeholder="you@lab.edu" autocomplete="email" required>
+    <button class="gbtn" type="submit" id="gbtn">Enter the lab ✦</button>
+  </form>
+  <div class="gmsg" id="gmsg"></div>
+  <div class="gsmall">🔒 No spam. We'll only reach out about early access.</div>
+</div>
+
+<!-- bee cursor -->
+<div id="beecursor">🐝</div>
+
+<!-- material detail drawer -->
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <button class="x" onclick="closeDrawer()">✕</button>
+  <div id="drawerbody"></div>
+</div>
+
+<!-- ============ ACT 2: BEE REVEAL ============ -->
+<div id="reveal">
+  <div class="hexspin" id="hexspin"></div>
+  <div class="beestage">
+    <div class="mbee">🐝</div>
+    <h2>Meet MaterialBee</h2>
+    <p>Assembling candidate crystals…</p>
+  </div>
+</div>
+
+<!-- ============ ACT 3: THE APP ============ -->
+<div id="app">
+<nav>
+  <div class="logo"><span class="bee">🐝</span> Material<b>Bee</b></div>
+  <a href="#about" class="btn primary" style="text-decoration:none;padding:10px 20px">How it works →</a>
+</nav>
+
+<!-- MATERIALS FIRST: honeycomb of pre-computed candidates -->
+<section id="combsection" class="wrap">
+  <div class="combhead">
+    <div class="eyebrow">◆ 64 pre-screened crystals · pick one to inspect</div>
+    <h2 class="sec" style="margin:0 auto 12px">The Honeycomb.</h2>
+    <p class="secsub" style="margin:0 auto 30px">Every cell is a real crystal MaterialBee generated and screened. Colour = chip layer. Tap a cell to open its full report.</p>
+  </div>
+  <div class="demobar">
+    <button class="fbtn active" data-f="all">All</button>
+    <button class="fbtn" data-f="gate dielectric (insulator)">⬡ Dielectrics</button>
+    <button class="fbtn" data-f="channel (semiconductor)">⬡ Channels</button>
+    <button class="fbtn" data-f="interconnect (conductor)">⬡ Interconnects</button>
+    <span class="demohint" id="demohint">loading real results…</span>
+  </div>
+  <div class="comb" id="comb"></div>
+</section>
+
+<!-- ABOUT / stats below -->
+<section id="about" class="wrap">
+  <span class="badge">◆ AI-grown materials for next-gen chips</span>
+  <h1 class="hero">Grown by <span class="grad">MaterialBee.</span></h1>
+  <p class="sub">MaterialBee generates novel crystalline structures and screens them through real physics gates — stability, band gap, chemistry — on GPU. Rigorous by design: every prediction carries its provenance and error bar.</p>
+  <div class="floaties">
+    <div class="chip"><div class="n" data-count="90.3" data-suf="%">0</div><div class="l">Metal / non-metal triage</div></div>
+    <div class="chip"><div class="n" data-count="0.42" data-suf=" eV" data-dec="2">0</div><div class="l">Band-gap error (MAE)</div></div>
+    <div class="chip"><div class="n" data-count="64">0</div><div class="l">Pre-screened crystals</div></div>
+    <div class="chip"><div class="n" data-count="24" data-suf=" GB">0</div><div class="l">GPU · NVIDIA L4</div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="honesty reveal-el">
+    <div class="big">🔬</div>
+    <div>
+      <div class="eyebrow">Scientific integrity, built in</div>
+      <h2 class="sec" style="font-size:30px">We never dress up a prediction as a measurement.</h2>
+      <p style="color:var(--muted)">Every number is tagged by how we know it. A DFT calculation, an ML prediction with an error bar, and a lab measurement are three different things — MaterialBee keeps them separate, always.</p>
+      <div class="prov-row"><span>measured → lab</span><span>dft → first-principles</span><span>ml → predicted ±error</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  🐝 MaterialBee — crystalline AI for next-gen semiconductors.<br>
+  All outputs are computational hypotheses pending experimental validation. · Built on NVIDIA L4.
+</footer>
+</div>
+
+<script>
+/* ---------- crystal-lattice particle background ---------- */
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d');
+let W,H,pts=[];const COL=['#a06bff','#4fe6d6','#ff8fce','#ffd257'];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+  const n=Math.min(85,Math.floor(W*H/17000));pts=[];
+  for(let i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,c:COL[i%4]});}
+size();addEventListener('resize',size);
+let mx=-999,my=-999;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+function draw(){ctx.clearRect(0,0,W,H);
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    const dm=Math.hypot(p.x-mx,p.y-my);if(dm<150){const f=(150-dm)/150*.7;p.x+=(p.x-mx)/dm*f;p.y+=(p.y-my)/dm*f;}}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<135){ctx.strokeStyle='rgba(160,107,255,'+(1-d/135)*.3+')';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+  for(const p of pts){ctx.fillStyle=p.c;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill();ctx.globalAlpha=1;}
+  requestAnimationFrame(draw);}
+draw();
+
+/* ---------- ACT 1 -> 2 -> 3 flow ---------- */
+async function unlock(e){e.preventDefault();
+  const inp=document.getElementById('gemail'),msg=document.getElementById('gmsg'),btn=document.getElementById('gbtn');
+  const val=inp.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val)){inp.classList.add('err');msg.textContent='Please enter a valid email.';setTimeout(()=>inp.classList.remove('err'),500);return false;}
+  btn.disabled=true;btn.textContent='Entering…';
+  try{await fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:val,ref:location.href})});}catch(_){}
+  // ACT 1 out
+  document.getElementById('gate').classList.add('gone');
+  // ACT 2 in
+  const rv=document.getElementById('reveal');rv.classList.add('show');spawnHex();
+  setTimeout(()=>{ // ACT 3 in
+    rv.classList.remove('show');
+    document.getElementById('app').classList.add('on');
+    window.scrollTo(0,0);startApp();
+  },2600);
+  return false;
+}
+function spawnHex(){const box=document.getElementById('hexspin');
+  const hc=['#a06bff','#4fe6d6','#ff8fce','#ffd257'];
+  for(let i=0;i<30;i++){const h=document.createElement('div');h.className='hex';
+    const ang=Math.random()*6.28,dist=120+Math.random()*260;
+    h.style.left='50%';h.style.top='50%';
+    h.style.background='linear-gradient(135deg,'+hc[i%4]+','+hc[(i+2)%4]+')';
+    h.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+    h.style.setProperty('--dy',Math.sin(ang)*dist+'px');
+    h.style.animationDelay=(Math.random()*.5)+'s';box.appendChild(h);
+    setTimeout(()=>h.remove(),2500);}}
+
+/* ---------- app init (count-ups, reveals, demo) ---------- */
+let started=false;
+function startApp(){if(started)return;started=true;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+    e.target.querySelectorAll&&e.target.querySelectorAll('[data-count]').forEach(animate);
+    if(e.target.dataset&&e.target.dataset.count)animate(e.target);}})},{threshold:.3});
+  document.querySelectorAll('.chip .n,.reveal-el').forEach(el=>io.observe(el));
+  document.querySelectorAll('.chip .n').forEach(animate);
+  loadDemo();
+}
+function animate(el){if(el._done)return;el._done=1;
+  const t=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';
+  let s=0,step=t/40;const iv=setInterval(()=>{s+=step;if(s>=t){s=t;clearInterval(iv);}
+    el.textContent=(dec?s.toFixed(dec):Math.round(s))+suf;},22);}
+
+/* ---------- bee cursor ---------- */
+const bcur=document.getElementById('beecursor');
+document.body.classList.add('beecursor');
+let tx=innerWidth/2,ty=innerHeight/2,cx=tx,cy=ty;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;});
+addEventListener('mousedown',()=>bcur.classList.add('click'));
+addEventListener('mouseup',()=>bcur.classList.remove('click'));
+(function follow(){cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;
+  bcur.style.left=cx+'px';bcur.style.top=cy+'px';
+  const rot=bcur.classList.contains('click')?20:0;
+  bcur.style.transform=`scaleX(${tx<cx-0.5?-1:1}) rotate(${rot}deg)`;
+  requestAnimationFrame(follow);})();
+
+/* ---------- honeycomb demo (pre-computed selection) ---------- */
+let ALL=[];
+function layClass(l){return l.includes('dielectric')?'diel':l.includes('channel')?'chan':'cond';}
+function fmt(f){return f.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');}
+function shortLayer(l){return l.includes('dielectric')?'dielectric':l.includes('channel')?'channel':'conductor';}
+function hexCell(x,i){const g=x.gap_pred_eV,lc=layClass(x.chip_layer);
+  return `<div class="hexcell" style="animation-delay:${i*22}ms" data-i="${x._idx}">
+    <div class="inner ${lc}">
+      <div class="hf">${fmt(x.formula)}</div>
+      <div class="hg ${lc}">${g!=null?g.toFixed(2):'—'}<span style="font-size:11px"> eV</span></div>
+      <div class="hl">${shortLayer(x.chip_layer)}</div>
+    </div></div>`;}
+function renderComb(list){const c=document.getElementById('comb');
+  c.innerHTML=list.map(hexCell).join('');
+  // true honeycomb tessellation: pointy-top, W=132 H=152, vstep=114, even rows +W/2
+  const W=132,H=152,VS=114,GAPX=6;
+  const cw=c.clientWidth||960;
+  const perRow=Math.max(1,Math.floor((cw-W/2)/(W+GAPX)));
+  const cells=[...c.querySelectorAll('.hexcell')];
+  const rows=Math.ceil(cells.length/perRow);
+  const gridW=perRow*(W+GAPX);
+  const offL=Math.max(0,(cw-gridW)/2);
+  cells.forEach((el,k)=>{const row=Math.floor(k/perRow),col=k%perRow;
+    const shift=(row%2)?(W+GAPX)/2:0;
+    el.style.left=(offL+col*(W+GAPX)+shift)+'px';
+    el.style.top=(row*VS)+'px';
+    el.onclick=()=>openDrawer(+el.dataset.i);});
+  c.style.height=(rows*VS+H-VS+20)+'px';
+  document.getElementById('demohint').textContent=`${list.length} crystals`;}
+addEventListener('resize',()=>{const a=document.querySelector('.fbtn.active');if(a)a.click();});
+async function loadDemo(){try{const r=await fetch('/api/results');const d=await r.json();
+  ALL=(d.results||[]).filter(x=>'gap_pred_eV' in x&&x.gap_pred_eV!=null).sort((a,b)=>b.gap_pred_eV-a.gap_pred_eV);
+  ALL.forEach((x,i)=>x._idx=i);
+  renderComb(ALL);}catch(e){document.getElementById('demohint').textContent='offline';}}
+document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  const f=b.dataset.f;renderComb(f==='all'?ALL:ALL.filter(x=>x.chip_layer===f));});
+
+/* ---------- detail drawer ---------- */
+function openDrawer(i){const x=ALL[i];if(!x)return;const lc=layClass(x.chip_layer);
+  const emoji=lc==='diel'?'⬡':lc==='chan'?'◈':'◉';
+  const bg=lc==='diel'?'rgba(255,210,87,.2)':lc==='chan'?'rgba(79,230,214,.2)':'rgba(160,107,255,.2)';
+  document.getElementById('drawerbody').innerHTML=`
+    <div class="dhex" style="background:${bg}">${emoji}</div>
+    <h3>${fmt(x.formula)}</h3>
+    <div class="dlay ${lc}">${x.chip_layer}</div>
+    <div class="drow"><span class="k">Predicted band gap</span><span class="v ${lc}">${x.gap_pred_eV.toFixed(2)} ± ${x.gap_error_bar_eV} eV</span></div>
+    <div class="drow"><span class="k">Electronic class</span><span class="v">${x.electronic_class}</span></div>
+    <div class="drow"><span class="k">Chemistry family</span><span class="v">${x.family}</span></div>
+    <div class="drow"><span class="k">A-priori expectation</span><span class="v">${x.prior}</span></div>
+    <div class="drow"><span class="k">Atoms in cell</span><span class="v">${x.n_sites}</span></div>
+    <div class="drow"><span class="k">Contains oxygen</span><span class="v">${x.has_oxygen?'yes':'no'}</span></div>
+    <div class="drow"><span class="k">Source</span><span class="v">MaterialBee (generative)</span></div>
+    <div class="note">How we know this — <span class="prov">family: deterministic</span> (from elements) · <span class="prov">gap: ${x.provenance.gap}</span> (ML prediction, PBE, ±${x.gap_error_bar_eV} eV). This is a <b>computational hypothesis</b>, not a measurement — a finalist would be confirmed with DFT.</div>`;
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('scrim').classList.add('open');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');
+  document.getElementById('scrim').classList.remove('open');}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+
+function confetti(){const c=['#a06bff','#4fe6d6','#ff8fce','#ffd257'];
+  for(let i=0;i<36;i++){const d=document.createElement('div');d.className='confetti';
+    d.style.left=innerWidth/2+'px';d.style.top='55%';d.style.background=c[i%4];document.body.appendChild(d);
+    const ang=Math.random()*6.28,v=6+Math.random()*8;let vx=Math.cos(ang)*v,vy=Math.sin(ang)*v-6,x=0,y=0,o=1;
+    (function f(){x+=vx;y+=vy;vy+=.4;o-=.02;d.style.transform=`translate(${x}px,${y}px) rotate(${x*3}deg)`;d.style.opacity=o;
+      if(o>0)requestAnimationFrame(f);else d.remove();})();}}
+</script>
+</body>
+</html>
